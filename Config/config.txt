@@ -1,0 +1,9 @@
+Renderer: Vulkan
+Resolucao: 1x
+Bilinear: Ligado
+Anti-aliasing: Desligado
+Sombra: Desligada
+Reflexo: Desligado
+FPS: 80
+Tamanho: 350MB
+Emulador: Nether SX2
