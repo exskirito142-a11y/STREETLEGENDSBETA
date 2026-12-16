@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STREET LEGENDS BETA 0.1</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:Arial;text-align:center}
+h1{color:#ffcc00;font-size:32px;margin:10px}
+button{padding:15px 25px;margin:8px;font-size:18px;border:none;border-radius:10px;background:#ffcc00;font-weight:bold}
+button:active{transform:scale(0.95)}
+#game{display:none}
+canvas{background:#222;border:3px solid #ffcc00;border-radius:10px}
+.car{padding:12px;margin:5px;background:#222;border:2px solid #555;border-radius:10px}
+.car.sel{border-color:#ffcc00;background:#333}
+</style>
+</head>
+<body>
+<div id="menu">
+<h1>🏁 STREET LEGENDS BETA</h1>
+<p>BETA 0.1 - MENU + 4 CORREDORES + CORRIDA RÁPIDA</p>
+<p>Escolha seu carro:</p>
+<div id="cars"></div>
+<p>Pista: Cidade Beta - 1 volta | FPS: 80</p>
+<button onclick="start()">▶ CORRIDA RÁPIDA</button>
+</div>
+<div id="game">
+<h2 id="info">Cidade Beta - Volta 1/1</h2>
+<canvas id="c" width="340" height="450"></canvas><br>
+<button onclick="left()">◀</button>
+<button onclick="gas()">🔥 ACELERAR</button>
+<button onclick="right()">▶</button><br>
+<button onclick="back()">⬅ VOLTAR AO MENU</button>
+<p id="speed">Velocidade: 0 km/h</p>
+</div>
+<script>
+let cars=[
+{name:"Bol",color:"red",speed:3},
+{name:"Chevas",color:"blue",speed:3.5},
+{name:"Ono",color:"yellow",speed:2.8},
+{name:"Borsa",color:"green",speed:4}
+];
+let sel=0, x=150, y=350, v=0, dist=0;
+let list=document.getElementById("cars");
+cars.forEach((c,i)=>{
+let d=document.createElement("div");
+d.className="car"+(i==0?" sel":"");
+d.innerHTML=c.name+" - "+c.color;
+d.onclick=()=>{sel=i;document.querySelectorAll(".car").forEach((e,j)=>e.className="car"+(j==i?" sel":""))};
+list.appendChild(d);
+});
+function start(){
+document.getElementById("menu").style.display="none";
+document.getElementById("game").style.display="block";
+loop();
+}
+function back(){
+document.getElementById("menu").style.display="block";
+document.getElementById("game").style.display="none";
+dist=0;v=0;x=150;y=350;
+}
+function left(){x-=20} function right(){x+=20}
+function gas(){v+=cars[sel].speed; if(v>12)v=12}
+function loop(){
+let cv=document.getElementById("c"),ctx=cv.getContext("2d");
+ctx.fillStyle="#333";ctx.fillRect(0,0,340,450);
+ctx.fillStyle="#222";ctx.fillRect(40,0,260,450);
+ctx.fillStyle="white";ctx.fillRect(165,0,5,450);
+ctx.fillStyle=cars[sel].color;ctx.fillRect(x,y,40,60);
+ctx.fillStyle="white";ctx.font="16px Arial";ctx.fillText("🏁",150,30);
+v*=0.98; y-=v; dist+=v;
+document.getElementById("speed").innerText="Velocidade: "+Math.round(v*20)+" km/h - Carro: "+cars[sel].name;
+if(y<20){
+alert("🏆 VOCÊ VENCEU COM "+cars[sel].name+"! Cidade Beta Concluída!");
+back(); return;
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
