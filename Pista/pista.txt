@@ -1,0 +1,8 @@
+Pista: Cidade Beta
+Voltas: 1
+Carros na pista: 4
+Transito: Nao
+Chuva: Nao
+Sombra: Desligada
+Reflexo: Desligado
+FPS: 80
