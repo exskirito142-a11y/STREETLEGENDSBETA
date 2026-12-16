@@ -1,0 +1,4 @@
+Bol, E, 100cv, Vermelho
+Chevas, E, 70cv, Branco
+Ono, E, 70cv, Azul
+Borsa, E, 70cv, Preto
